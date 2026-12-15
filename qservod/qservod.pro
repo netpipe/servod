@@ -24,7 +24,8 @@ HEADERS += \
 
 FORMS += \
 
-LIBS += -L/Users/macbook2015/Desktop/brew/lib -lssl -lcrypto
+LIBS += -L/Users/macbook2015/Desktop/brew/lib
+#-lssl -lcrypto
 
 INCLUDEPATH += /Users/macbook2015/Desktop/brew/include /Users/macbook2015/Desktop/brew/lib
 
