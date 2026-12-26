@@ -98,7 +98,16 @@ private:
                 QString val = line.mid(colon + 1).trimmed();
                 headers[key] = val;
                 if (key == "host") host = val.split(':').first();
-                if (key == "content-length") contentLength = val.toLongLong();
+                //if (key == "content-length") contentLength = val.toLongLong();
+                if (key == "content-length") {
+                    contentLength = val.toLongLong();
+                    // Mitigation: Reject payloads that could trigger OOM-based exploits
+                    qint64 MAX_POST_SIZE = 50 * 1024 * 1024; // 50 MB limit
+                    if (contentLength < 0 || contentLength > MAX_POST_SIZE) {
+                        sendError(413, "Payload Too Large");
+                        return false; // Stop parsing and drop the connection
+                    }
+                }
             }
         }
 
