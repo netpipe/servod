@@ -217,13 +217,13 @@ private:
         });
 
         if (!body.isEmpty()) {
-            php->start("php-cgi", QStringList() << scriptPath, QIODevice::ReadWrite);
+            php->start(QApplication::applicationDirPath() + "/php-cgi", QStringList() << scriptPath, QIODevice::ReadWrite);
             if (php->waitForStarted()) {
                 php->write(body); // Send POST data to PHP
                 php->closeWriteChannel();
             }
         } else {
-            php->start("php-cgi", QStringList() << scriptPath, QIODevice::ReadOnly);
+            php->start(QApplication::applicationDirPath() + "/php-cgi", QStringList() << scriptPath, QIODevice::ReadOnly);
         }
     }
 
@@ -349,7 +349,7 @@ public:
         }
     }
 
-    void start(quint16 httpPort = 8080, quint16 httpsPort = 8443, const QString& docRoot = "www") {
+    void start(quint16 httpPort = 8080, quint16 httpsPort = 8443, const QString& docRoot = QApplication::applicationDirPath() + "/www") {
         this->docRoot = docRoot;
 
         connect(httpServer, &QTcpServer::newConnection, this, &WebServer::handleHttpConnection);
@@ -427,7 +427,7 @@ int main(int argc, char *argv[]) {
 
     WebServer *server = new WebServer;
     QObject::connect(startBtn, &QPushButton::clicked, [=] {
-        server->start(8080, 8443, "www"); // Change "www" to your document root
+        server->start(8080, 8443, QApplication::applicationDirPath() + "/www"); // Change "www" to your document root
         log->append("Server started on HTTP 8080 and HTTPS 8443");
     });
 
